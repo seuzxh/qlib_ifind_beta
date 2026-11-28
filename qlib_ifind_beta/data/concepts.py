@@ -56,6 +56,17 @@ class ConceptSpec:
             raise ValueError("概念 ID 不能为空")
 
 
+def parse_concept_arg(value: str) -> ConceptSpec:
+    """Parse a reviewed CLI value in ``名称=板块ID`` form."""
+
+    if "=" not in value:
+        raise ValueError("概念参数必须使用 名称=板块ID")
+    name, thscode = (part.strip() for part in value.split("=", 1))
+    if not name or not thscode:
+        raise ValueError("概念参数必须使用 名称=板块ID")
+    return ConceptSpec(name, thscode)
+
+
 def _normalize_query_date(value: str) -> tuple[str, str]:
     for pattern in ("%Y-%m-%d", "%Y%m%d"):
         try:
